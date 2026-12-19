@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /conectate/
+
+Sitemap: https://atrioselohimchurch.org/sitemap.xml
