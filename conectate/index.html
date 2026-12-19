@@ -30,7 +30,8 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background: transparent; /* keep the fixed silhouette layer visible behind the content */
+    position: relative; /* lets the background layers below be placed relative to the page */
+    background: transparent; /* keep the silhouette layer visible behind the content */
     color: var(--text);
     font-family: var(--body);
     font-size: 18px;
@@ -39,9 +40,11 @@
 
   /* Worship silhouettes with a soft gold glow (photo from the black-and-gold connect card).
      Three layers: back photo (crowd, lights, cross), the raised-hand cutout, and the gold glow. */
-  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+  /* Scrolls with the page (absolute, not fixed) so the background and content move as one. */
+  .bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+  /* Artwork keeps its original one-screen size, anchored to the top of the page, so the hero looks the same as before. */
   .bg-photo, .bg-hands {
-    position: absolute; inset: -3%;
+    position: absolute; top: -3vh; left: -3vw; width: 106vw; height: 106vh;
     background-position: center top; background-size: cover; background-repeat: no-repeat;
     will-change: transform;
   }
@@ -51,8 +54,9 @@
     transform-origin: 62% 62%; /* near where the arm meets the crowd, so the hand sways most */
     animation: hands-sway 8s ease-in-out infinite alternate;
   }
+  /* Top glow: original one-screen size at the top of the page. */
   .bg-glow {
-    position: absolute; inset: 0;
+    position: absolute; top: 0; left: 0; right: 0; height: 100vh;
     background:
       /* brighter gold glow behind the logo and title */
       radial-gradient(75% 30% at 50% 9%, rgba(240, 204, 116, .34) 0%, rgba(214, 172, 84, .14) 45%, rgba(200, 168, 72, 0) 75%),
@@ -235,6 +239,28 @@
   .thanks-links .btn { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .thanks-links .sub { font-family: var(--display); font-size: 17px; font-weight: 400; letter-spacing: .06em; color: var(--muted); margin: 12px 0 0; }
 
+  /* Link to the main church website (secondary outline style so it never competes with Enviar) */
+  /* Bottom glow: the same warm glow that used to sit at the bottom of the screen, now at the bottom of the page. */
+  .bg::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100vh;
+    background: radial-gradient(120% 42% at 50% 104%, rgba(176, 128, 52, .55) 0%, rgba(120, 84, 32, .30) 45%, rgba(60, 42, 16, 0) 80%);
+    animation: glow-pulse 7s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) { .bg::after { animation: none !important; opacity: 1 !important; } }
+
+  .site-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--display); font-size: 20px; font-weight: 500; letter-spacing: .06em;
+    padding: 10px 24px; min-height: 48px;
+    border-radius: 12px; text-decoration: none;
+    border: 1.5px solid var(--gold);
+    background: rgba(9, 8, 6, .72); color: var(--gold-light);
+    transition: background .15s, box-shadow .15s;
+  }
+  .site-link:hover, .site-link:active { background: rgba(200, 168, 72, .16); box-shadow: 0 0 18px rgba(200, 168, 72, .3); }
+  .site-link .arrow { font-size: 18px; line-height: 1; }
+  .thanks-links .site-link { margin-top: 16px; }
+
   footer { text-align: center; color: #E9E1CF; font-size: 15px; margin-top: 34px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
   footer > div:not(.gold) { font-family: var(--display); font-weight: 300; font-size: 16px; letter-spacing: .05em; }
   footer .gold { font-family: var(--display); font-weight: 500; color: var(--gold-light); letter-spacing: .2em; font-size: 19px; text-shadow: 0 0 14px rgba(200, 168, 72, .4); }
@@ -374,6 +400,7 @@
     <div class="thanks-links">
       <a class="btn btn-gold" id="thanks-links-btn" href="https://linktr.ee/Atrioselohimchurch" target="_blank" rel="noopener noreferrer" data-en="Visit our social links" data-es="Visite nuestras redes sociales">Visite nuestras redes sociales</a>
       <p class="sub" data-en="Facebook, Instagram and YouTube" data-es="Facebook, Instagram y YouTube">Facebook, Instagram y YouTube</p>
+      <a class="site-link" href="https://atrioselohimchurch.org/"><span data-en="Visit our website" data-es="Visite nuestro sitio web">Visite nuestro sitio web</span><span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -436,9 +463,34 @@
   var lang = null;
   var consentBox = document.getElementById("f-consent");
 
-  // Essential storage only: remember the language for this browser tab/session.
-  function save(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
-  function load(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  // The language is kept only in memory, so a reload always starts again on the language screen.
+  try { sessionStorage.removeItem("conectate_lang"); } catch (e) {}
+  try { localStorage.removeItem("conectate_lang"); } catch (e) {}
+
+  // Don't let the browser restore the previous scroll position on reload or back/forward.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  function clearHash() {
+    if (location.hash) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
+  }
+
+  function resetToStart() {
+    form.reset();
+    setFormError("");
+    document.getElementById("err-name").hidden = true;
+    document.getElementById("err-consent").hidden = true;
+    document.getElementById("f-name").removeAttribute("aria-invalid");
+    consentBox.removeAttribute("aria-invalid");
+    syncSubmit();
+    lang = null;
+    document.documentElement.lang = "es";
+    document.title = "Conéctate con nosotros | Atrios Elohim Church";
+    clearHash();
+    show("language");
+    window.scrollTo(0, 0);
+  }
 
   function show(name) {
     Object.keys(steps).forEach(function (k) { steps[k].hidden = (k !== name); });
@@ -483,7 +535,6 @@
   document.querySelectorAll("[data-lang]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       applyLanguage(btn.getAttribute("data-lang"));
-      save("conectate_lang", lang);
       show("form");
     });
   });
@@ -600,14 +651,17 @@
     });
   });
 
-  // Restore within the same visit (e.g. accidental reload). Nothing is kept after the tab closes.
-  var savedLang = load("conectate_lang");
-  if (savedLang === "en" || savedLang === "es") {
-    applyLanguage(savedLang);
-    show("form");
-  } else {
-    show("language");
-  }
+  // Every load, reload or refresh starts at the very beginning: the language screen, scrolled to the top.
+  resetToStart();
+
+  // Back-forward cache: if the browser brings back a frozen copy of the page, start over too.
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) resetToStart();
+    // Some browsers put old answers back just after pageshow; clear them again once that has happened.
+    setTimeout(function () { if (!lang) { form.reset(); syncSubmit(); } }, 0);
+    setTimeout(function () { if (!lang) { form.reset(); syncSubmit(); } }, 300);
+  });
+  window.addEventListener("load", function () { window.scrollTo(0, 0); });
 })();
 </script>
 </body>
