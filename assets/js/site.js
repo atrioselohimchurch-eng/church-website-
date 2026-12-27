@@ -1,5 +1,17 @@
-/* Atrios Elohim Church — shared script: menu, ES/EN toggle, contact form */
+/* Atrios Elohim Church — shared script: clean URLs, menu, ES/EN toggle, contact form */
 (function () {
+  // GitHub Pages serves /index.html and /page/ as 200s. Keep those URLs working,
+  // but show the clean address Damian asked for: / and /page.
+  try {
+    var path = location.pathname || '/';
+    var clean = path;
+    if (clean === '/index.html') clean = '/';
+    else clean = clean.replace(/\/index\.html$/i, '');
+    if (clean.length > 1) clean = clean.replace(/\/+$/, '');
+    if (!clean) clean = '/';
+    if (clean !== path) history.replaceState(null, '', clean + location.search + location.hash);
+  } catch (e) {}
+
   // Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
