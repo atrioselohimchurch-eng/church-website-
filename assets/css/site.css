@@ -160,8 +160,8 @@ section{padding:5rem 0}
 .badge{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:.35rem .9rem;margin-bottom:1rem}
 
 /* Ministries */
-#ministerios{padding-top:4.5rem}
-@media (min-width:900px){#ministerios{padding-top:5.75rem}}
+#ministerios{padding-top:4rem}
+@media (min-width:900px){#ministerios{padding-top:6.5rem}}
 .band-head{padding:6rem 0 5rem;margin-bottom:3rem;border-top:6px solid var(--gold)}
 .band-head .band-bg{object-position:center 45%}
 .band-head::after{background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.15) 100%)}
@@ -268,7 +268,7 @@ footer a:hover{color:var(--gold)}
   .hero::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.6) 100%)}
   .hero-content{padding-top:2rem;padding-bottom:2rem}
   .hero-eyebrow,.hero-desc,.hero-give{display:none}
-  .hero h1{font-size:clamp(2.1rem,9.5vw,2.75rem);margin-bottom:.5rem;max-width:12ch}
+  .hero h1{font-size:clamp(2.1rem,9.5vw,2.75rem);margin-bottom:.5rem;max-width:14ch;line-height:1.08}
   .hero .hero-sub{display:block;font-size:1.05rem;font-weight:600;margin:0}
   .hero .btn-row{margin-top:1.25rem;gap:.6rem;flex-wrap:nowrap}
   .hero .btn-row .btn{flex:1 1 0;min-width:0;padding:.85rem .6rem;font-size:1rem;min-height:54px}
@@ -377,3 +377,39 @@ footer a:hover{color:var(--gold)}
 .legal-doc ul{margin:0 0 1em;padding-left:1.25rem}
 .legal-doc li{margin-bottom:.4rem}
 .legal-meta{color:var(--muted);font-size:1.05rem}
+
+/* Design-review polish. Kept at the end so it wins over earlier rules. */
+h1,h2,h3{text-wrap:balance}
+.page-hero h1{max-width:24ch}
+.live-panel .live-list{margin:0}
+.live-list li{align-items:center}
+.live-list .when{white-space:nowrap}
+.row2{row-gap:0}
+.info-list{margin-top:0}
+.info-list li:first-child{padding-top:0}
+@media (max-width:959px){#contacto form{order:-1}}
+#contacto{padding-top:4rem}
+@media (min-width:900px){
+  #quienes-somos .split{align-items:start}
+  .feature.flip{grid-template-columns:7fr 5fr}
+}
+@media (max-width:768px){
+  .time{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:center;padding:.9rem 1.25rem}
+  .time .day{grid-column:1;font-size:.875rem}
+  .time .name{grid-column:1;font-size:1rem}
+  .time .hour{grid-column:2;grid-row:1 / span 2;font-size:1.75rem;margin:0}
+  .hero h1{max-width:14ch;line-height:1.08}
+  .eyebrow{font-size:.875rem;letter-spacing:.1em;line-height:1.5}
+  .page-hero .eyebrow::before{display:none}
+  section{padding:4rem 0}
+  .hero,.times{padding:0}
+  .page-hero{padding:4.5rem 0 2.25rem}
+  #ministerios{padding-top:3.5rem}
+  #contacto{padding-top:2.5rem}
+  .live-list li{flex-direction:column;align-items:flex-start;gap:0}
+  .live-list .where{text-align:left}
+  .photo.tall{aspect-ratio:1/1}
+  .teaser img{aspect-ratio:3/2}
+  .foot{grid-template-columns:1fr 1fr;gap:2rem 1.25rem}
+  .foot > div:nth-child(1),.foot > div:nth-child(2){grid-column:1 / -1}
+}
