@@ -160,13 +160,18 @@ section{padding:5rem 0}
 .badge{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:.35rem .9rem;margin-bottom:1rem}
 
 /* Ministries */
-#ministerios{padding-top:0}
+#ministerios{padding-top:4.5rem}
+@media (min-width:900px){#ministerios{padding-top:5.75rem}}
 .band-head{padding:6rem 0 5rem;margin-bottom:3rem;border-top:6px solid var(--gold)}
 .band-head .band-bg{object-position:center 45%}
 .band-head::after{background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.15) 100%)}
 @media (min-width:900px){.band-head{padding:8rem 0 7rem}}
-.feature{display:grid;gap:1.5rem;margin-top:3rem;padding-top:3rem;border-top:1px solid var(--line)}
+.feature{display:grid;gap:1.75rem;margin-top:3.25rem;padding-top:3.25rem;border-top:1px solid var(--line)}
 .feature.first{border-top:0;padding-top:0;margin-top:0}
+@media (max-width:899px){
+  .feature{gap:1.35rem;margin-top:2.75rem;padding-top:2.75rem}
+  .feature.first{margin-top:0;padding-top:0}
+}
 .feature h3{font-size:1.9rem;text-transform:uppercase}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 .pair img{aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);width:100%}
@@ -242,7 +247,12 @@ footer a:hover{color:var(--gold)}
 .social a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #555;border-radius:50%;color:#fff}
 .social a:hover{border-color:var(--gold);color:var(--gold)}
 .social svg{width:22px;height:22px;fill:currentColor}
-.legal{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #2a2a2a;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;font-size:1rem}
+.legal{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #2a2a2a;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.25rem;font-size:1rem}
+.legal-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.legal-links a{color:#d9d3c7;text-decoration:underline;text-underline-offset:.15em}
+.legal-links a:hover{color:var(--gold)}
+.form-legal{font-size:1rem;color:var(--muted);margin:.85rem 0 0}
+.form-legal a{font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* ===== Phone only (up to 768px). Desktop and tablet unchanged from v2 ===== */
 .hero-sub,.nav-lang{display:none}
@@ -359,3 +369,11 @@ footer a:hover{color:var(--gold)}
 /* Cell groups card (Ministerios) */
 .cell-card{max-width:40rem;margin-top:1.5rem;background:var(--ivory);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--radius);padding:1.5rem 1.6rem}
 .cell-card p{margin:0 0 1.25rem;font-size:1.15rem}
+
+/* Legal pages */
+.legal-doc{max-width:46rem}
+.legal-doc h2{font-size:clamp(1.45rem,3vw,1.85rem);margin-top:2.25rem}
+.legal-doc h2:first-of-type{margin-top:1.5rem}
+.legal-doc ul{margin:0 0 1em;padding-left:1.25rem}
+.legal-doc li{margin-bottom:.4rem}
+.legal-meta{color:var(--muted);font-size:1.05rem}
